@@ -193,6 +193,7 @@ function displayCrawlResults(result) {
         // 构建完整内容
         let fullContent = `${item.title}\n\n${item.summary}\n\n来源: ${item.source || '未知'}\n链接: ${item.url}`;
         dataItem.dataset.content = fullContent;
+        dataItem.dataset.url = item.url;
         
         // 预览内容
         let previewContent = item.summary || item.title;
@@ -210,6 +211,7 @@ function displayCrawlResults(result) {
                     <span>来源: ${item.source || '未知'}</span>
                     <span>时间: ${new Date().toLocaleString()}</span>
                     <span>类型: ${item.type}</span>
+                    <a href="${item.url}" class="result-url" target="_blank">查看原文</a>
                 </div>
             </div>
             <div class="data-actions-item">
@@ -221,7 +223,7 @@ function displayCrawlResults(result) {
         const previewBtn = dataItem.querySelector('.preview-btn');
         if (previewBtn) {
             previewBtn.addEventListener('click', function() {
-                showPreview(fullContent);
+                showPreview(fullContent, item.url);
             });
         }
         
@@ -338,13 +340,24 @@ function initPreviewModal() {
 }
 
 // 显示预览内容
-function showPreview(content) {
+function showPreview(content, url = '') {
     const modal = document.getElementById('previewModal');
     const previewContent = document.getElementById('previewContent');
+    const previewFooter = document.querySelector('.preview-footer');
     
     if (modal && previewContent) {
         // 去除HTML标签或保持格式
         previewContent.textContent = content;
+        
+        // 添加链接按钮
+        if (previewFooter) {
+            if (url && url !== '#') {
+                previewFooter.innerHTML = `<a href="${url}" target="_blank" class="visit-url-btn">访问网页</a>`;
+            } else {
+                previewFooter.innerHTML = '';
+            }
+        }
+        
         modal.style.display = 'block';
     }
 }

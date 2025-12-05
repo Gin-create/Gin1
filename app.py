@@ -99,7 +99,7 @@ def save_data():
         for item in data:
             conn.execute(
                 'INSERT INTO data_repository (keyword, content, source) VALUES (?, ?, ?)',
-                (item['keyword'], item['content'], 'baidu')
+                (item['keyword'], item['content'], item.get('source', 'baidu'))
             )
         conn.commit()
         return jsonify({'success': True, 'message': '数据保存成功'})
