@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能瞭望数据分析处理系统 - 后台管理</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- 顶部导航栏 -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <h1><i class="fas fa-search"></i> 智能瞭望数据分析处理系统</h1>
+            </div>
+            <div class="header-right">
+                <span class="welcome">欢迎, {{ username }}</span>
+                <a href="{{ url_for('logout') }}" class="logout-btn"><i class="fas fa-sign-out-alt"></i> 退出</a>
+            </div>
+        </header>
+        
+        <!-- 主要内容区域 -->
+        <main class="dashboard-main">
+            <!-- 左侧菜单栏 -->
+            <aside class="dashboard-sidebar">
+                <nav>
+                    <ul>
+                        <li class="active"><a href="{{ url_for('dashboard') }}"><i class="fas fa-home"></i> 首页</a></li>
+                        <li><a href="#data-repository"><i class="fas fa-database"></i> 数据仓库</a></li>
+                        <li><a href="#reports"><i class="fas fa-file-alt"></i> 报告生成</a></li>
+                        <li><a href="#settings"><i class="fas fa-cog"></i> 设置</a></li>
+                    </ul>
+                </nav>
+            </aside>
+            
+            <!-- 右侧内容区域 -->
+            <section class="dashboard-content">
+                <!-- 搜索功能区域 -->
+                <div class="search-section">
+                    <div class="search-box">
+                        <h2>百度搜索爬虫</h2>
+                        <div class="search-form">
+                            <input type="text" id="keyword" placeholder="请输入搜索关键词">
+                            <button id="crawlBtn" class="crawl-btn"><i class="fas fa-search"></i> 开始爬取</button>
+                        </div>
+                        <div id="searchStatus" class="search-status"></div>
+                    </div>
+                </div>
+                
+                <!-- 数据展示区域 -->
+                <div class="data-section">
+                    <div class="data-header">
+                        <h2>爬取结果</h2>
+                        <div class="data-actions">
+                            <button id="selectAllBtn" class="action-btn"><i class="fas fa-check-square"></i> 全选</button>
+                            <button id="saveSelectedBtn" class="action-btn primary"><i class="fas fa-save"></i> 批量保存</button>
+                        </div>
+                    </div>
+                    
+                    <div id="dataList" class="data-list">
+                        <!-- 爬取结果将通过JavaScript动态加载 -->
+                    </div>
+                </div>
+                
+                <!-- 数据仓库区域 -->
+                <div id="data-repository" class="repository-section">
+                    <div class="repository-header">
+                        <h2>数据仓库</h2>
+                        <div class="repository-filters">
+                            <input type="text" id="repoKeyword" placeholder="关键词检索">
+                            <input type="date" id="repoDate">
+                            <button id="repoSearchBtn" class="search-btn"><i class="fas fa-search"></i> 搜索</button>
+                        </div>
+                    </div>
+                    
+                    <div id="repoList" class="repo-list">
+                        <!-- 数据仓库内容将通过JavaScript动态加载 -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <!-- 预览模态框 -->
+    <div id="previewModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>数据预览</h3>
+            <div id="previewContent" class="preview-content"></div>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
